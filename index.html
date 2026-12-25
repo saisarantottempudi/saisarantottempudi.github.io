@@ -1,461 +1,106 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Sai Saran Tottempudi — ML engineer building end-to-end MLOps platforms, RAG systems, MCP servers, and production ML APIs."
-    />
-    <title>Sai Saran Tottempudi | ML Engineering & MLOps Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Spline+Sans+Mono:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <header class="site-header">
-      <a class="brand" href="#about" aria-label="Sai Saran Tottempudi profile">
-        <span>TSS</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">Profile</a>
-        <a href="#work">Projects</a>
-        <a href="#publications">Research</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="header-cta" href="mailto:tottempudisaisaran@gmail.com">Let&apos;s talk</a>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-label="Portfolio introduction">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="eyebrow" data-reveal>MLOps · LLM systems · Data engineering</p>
-          <h1 data-reveal>
-            I build the machinery around the model — not just the model.
-          </h1>
-          <p class="hero-copy" data-reveal>
-            I&apos;m Sai Saran Tottempudi, an MSc AI &amp; Data Analytics graduate
-            building production ML systems: automated train-serve-monitor-retrain
-            pipelines, RAG platforms on Kubernetes, MCP servers for Claude, and
-            calibrated statistical models behind real APIs.
-          </p>
-          <div class="hero-actions" data-reveal>
-            <a class="button primary" href="#work">Explore work</a>
-            <a class="button secondary" href="#contact">Contact me</a>
-          </div>
-        </div>
-        <aside class="hero-panel" data-reveal aria-label="Current focus">
-          <span class="panel-kicker">Latest ship</span>
-          <strong>readmit-ai — end-to-end MLOps platform: drift detection, champion/challenger registry, auto-retrain. One <code>docker compose up</code>.</strong>
-          <div class="signal-row">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </aside>
-      </section>
-
-      <section class="metrics" aria-label="Portfolio metrics">
-        <div data-reveal>
-          <strong data-count="20">0</strong>
-          <span>Portfolio projects on GitHub</span>
-        </div>
-        <div data-reveal>
-          <strong data-count="3">0</strong>
-          <span>Open-source MCP servers for Claude</span>
-        </div>
-        <div data-reveal>
-          <strong data-count="2">0</strong>
-          <span>Peer-reviewed research publications</span>
-        </div>
-      </section>
-
-      <section class="section intro" id="about">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Profile</p>
-          <h2>From notebook to production: ML systems that keep working after the demo.</h2>
-        </div>
-        <p class="intro-copy" data-reveal>
-          I&apos;m an MSc Artificial Intelligence and Data Analytics graduate from
-          Loughborough University London, with a BTech in Computer Science
-          Engineering from SRM University. My work covers the full ML lifecycle:
-          data validation, training pipelines, model registries, drift
-          monitoring, explainable serving, and the CI/CD and observability that
-          hold it all together.
-          <br /><br />
-          Recent work includes readmit-ai (an end-to-end MLOps platform with
-          automated retraining), QuantForge (a language-agnostic backtesting
-          engine), FinSight (real-time risk and fraud analytics on a k3s
-          cluster), a suite of three MCP servers for Claude, and llmscope
-          (LLM inference benchmarking across providers).
-        </p>
-      </section>
-
-      <section class="profile-strip" aria-label="Personal details">
-        <div data-reveal>
-          <span>Name</span>
-          <strong>Sai Saran Tottempudi</strong>
-        </div>
-        <div data-reveal>
-          <span>Availability</span>
-          <strong>Immediately available</strong>
-        </div>
-        <div data-reveal>
-          <span>Location</span>
-          <strong>London, United Kingdom</strong>
-        </div>
-        <div data-reveal>
-          <span>Focus</span>
-          <strong>MLOps, LLM Systems, Data, Cloud</strong>
-        </div>
-      </section>
-
-      <section class="section work" id="work">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Selected work</p>
-          <h2>Real systems from my GitHub — shipped, containerised, monitored.</h2>
-        </div>
-        <div class="project-grid" aria-label="Project grid">
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-readmit" aria-hidden="true">
-              <span>MLOps</span>
-              <strong>readmit-ai</strong>
-              <em>train -> monitor -> retrain</em>
-            </div>
-            <div class="project-body">
-              <p>End-to-end MLOps</p>
-              <h3>readmit-ai</h3>
-              <span>Hospital readmission risk platform with the full automated lifecycle: pandera-validated ingest, XGBoost + SHAP, MLflow champion/challenger registry, Evidently drift detection, and auto-retrain — eight containers, one compose file.</span>
-              <div class="project-links" aria-label="readmit-ai project links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/readmit-ai" target="_blank" rel="noreferrer">saisarantottempudi/readmit-ai</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-quant" aria-hidden="true">
-              <span>Quant</span>
-              <strong>QuantForge</strong>
-              <em>any language -> backtest</em>
-            </div>
-            <div class="project-body">
-              <p>Backtesting engine</p>
-              <h3>QuantForge</h3>
-              <span>Language-agnostic backtesting and paper trading engine — write strategies in Python, Go, or TypeScript over WebSocket; the engine handles data, fills with slippage and fees, and reports Sharpe, drawdown, and VaR.</span>
-              <div class="project-links" aria-label="QuantForge project links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/quantforge" target="_blank" rel="noreferrer">saisarantottempudi/quantforge</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-finsight" aria-hidden="true">
-              <span>Fintech</span>
-              <strong>FinSight</strong>
-              <em>risk + fraud, live</em>
-            </div>
-            <div class="project-body">
-              <p>Cloud-native platform</p>
-              <h3>FinSight</h3>
-              <span>Real-time portfolio risk (VaR, Sharpe, drawdown) and IsolationForest fraud scoring on live market data — deployed to an Oracle Cloud ARM k3s cluster with Grafana Cloud observability, entirely on free tiers.</span>
-              <div class="project-links" aria-label="FinSight project links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/finsight" target="_blank" rel="noreferrer">saisarantottempudi/finsight</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-mcp" aria-hidden="true">
-              <span>MCP</span>
-              <strong>MCP Suite</strong>
-              <em>3 servers for Claude</em>
-            </div>
-            <div class="project-body">
-              <p>AI tooling</p>
-              <h3>MCP Server Suite</h3>
-              <span>Three Model Context Protocol servers: RAG over a personal knowledge base (ChromaDB), job-description gap analysis with a 150+ term skill taxonomy, and Terraform/Docker/K8s security scanning.</span>
-              <div class="project-links" aria-label="MCP server suite links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/rag-profile-mcp" target="_blank" rel="noreferrer">rag-profile-mcp</a>
-                <a class="button secondary" href="https://github.com/saisarantottempudi/jd-gap-analyzer-mcp" target="_blank" rel="noreferrer">jd-gap-analyzer-mcp</a>
-                <a class="button secondary" href="https://github.com/saisarantottempudi/iac-explainer-mcp" target="_blank" rel="noreferrer">iac-explainer-mcp</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-llmscope" aria-hidden="true">
-              <span>LLM Ops</span>
-              <strong>llmscope</strong>
-              <em>TTFT + p99 + cost</em>
-            </div>
-            <div class="project-body">
-              <p>LLM benchmarking</p>
-              <h3>llmscope</h3>
-              <span>LLM inference benchmarking CLI measuring time-to-first-token, p50/p95/p99 latency, throughput, and cost per inference across Anthropic, OpenAI, and local Ollama models — with concurrent load testing.</span>
-              <div class="project-links" aria-label="llmscope project links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/llmscope" target="_blank" rel="noreferrer">saisarantottempudi/llmscope</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-mickey" aria-hidden="true">
-              <span>Local AI</span>
-              <strong>MICKEY</strong>
-              <em>voice -> Ollama -> action</em>
-            </div>
-            <div class="project-body">
-              <p>Local AI assistant</p>
-              <h3>MICKEY</h3>
-              <span>Jarvis-inspired voice assistant running 100% locally on Apple Silicon — wake word, macOS system control, conversation memory, smart 3B/8B model routing, Three.js HUD, and cross-device access via Tailscale.</span>
-              <div class="project-links" aria-label="MICKEY project links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/MICKEY" target="_blank" rel="noreferrer">saisarantottempudi/MICKEY</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-documind" aria-hidden="true">
-              <span>RAG</span>
-              <strong>DocuMind</strong>
-              <em>PDF -> embeddings -> answer</em>
-            </div>
-            <div class="project-body">
-              <p>RAG + Kubernetes</p>
-              <h3>DocuMind</h3>
-              <span>Production RAG document Q&amp;A system with FastAPI, LangChain, ChromaDB, Redis, and Ollama — deployed to Kubernetes with Helm, Terraform IaC, HPA autoscaling, and a Trivy-scanned CI/CD pipeline.</span>
-              <div class="project-links" aria-label="DocuMind project links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/documind" target="_blank" rel="noreferrer">saisarantottempudi/documind</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-support" aria-hidden="true">
-              <span>AI Ops</span>
-              <strong>SupportIQ</strong>
-              <em>ticket -> Claude -> reply</em>
-            </div>
-            <div class="project-body">
-              <p>AI engineering</p>
-              <h3>SupportIQ</h3>
-              <span>AI support-ticket triage platform: Claude classifies category, priority, and sentiment and drafts replies asynchronously via Celery — FastAPI, Redis, PostgreSQL, React + TypeScript, green CI.</span>
-              <div class="project-links" aria-label="SupportIQ links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/supportiq" target="_blank" rel="noreferrer">saisarantottempudi/supportiq</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-glm" aria-hidden="true">
-              <span>GLM</span>
-              <strong>Claims Model</strong>
-              <em>frequency x severity</em>
-            </div>
-            <div class="project-body">
-              <p>Insurance data science</p>
-              <h3>Healthcare Claims GLM</h3>
-              <span>Poisson + Gamma GLM insurance pricing with pure premium modelling, Gini 0.60, FastAPI serving, MLflow tracking, Docker, and 77 tests — the actuarial two-part model used by real insurers.</span>
-              <div class="project-links" aria-label="Healthcare Claims GLM links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/healthcare-claims-glm" target="_blank" rel="noreferrer">saisarantottempudi/healthcare-claims-glm</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-credit" aria-hidden="true">
-              <span>Risk</span>
-              <strong>Profit Engine</strong>
-              <em>PD + expected loss</em>
-            </div>
-            <div class="project-body">
-              <p>Credit risk ML</p>
-              <h3>Credit Risk Profit Engine</h3>
-              <span>End-to-end credit decisioning: calibrated PD (isotonic calibration cut Brier from 0.156 to 0.062), expected loss, risk-based APR, portfolio analytics, and FastAPI scoring.</span>
-              <div class="project-links" aria-label="Credit Risk Profit Engine links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/credit_risk_profit_engine" target="_blank" rel="noreferrer">saisarantottempudi/credit_risk_profit_engine</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-f1" aria-hidden="true">
-              <span>F1 AI</span>
-              <strong>Race Analytics</strong>
-              <em>LSTM + Monte Carlo</em>
-            </div>
-            <div class="project-body">
-              <p>F1 analytics AI</p>
-              <h3>F1 Analytics AI</h3>
-              <span>End-to-end Formula 1 platform: FastF1 data, PyTorch LSTM race prediction, Monte Carlo simulation, reinforcement-learning pit strategy, RAG layer, FastAPI, and a Streamlit lap-replay frontend.</span>
-              <div class="project-links" aria-label="F1 Analytics AI links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/f1_analytics" target="_blank" rel="noreferrer">saisarantottempudi/f1_analytics</a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-visual project-shot shot-telugu" aria-hidden="true">
-              <span>NLP</span>
-              <strong>Telugu Summary</strong>
-              <em>mBERT + T5 + XLNet</em>
-            </div>
-            <div class="project-body">
-              <p>NLP research</p>
-              <h3>Telugu Text Summarization</h3>
-              <span>Transformer comparison for low-resource Telugu summarization — mBERT (BLEU 0.456, ROUGE-1 0.72) outperformed English-only models 6×, showing multilingual pretraining beats architecture choice.</span>
-              <div class="project-links" aria-label="Telugu Text Summarization links">
-                <a class="button secondary" href="https://github.com/saisarantottempudi/telugu-text-summarization" target="_blank" rel="noreferrer">saisarantottempudi/telugu-text-summarization</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section publications" id="publications">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Publications</p>
-          <h2>Peer-reviewed research from my undergraduate work at SRM University.</h2>
-        </div>
-        <div class="publication-grid">
-          <article class="publication-card" data-reveal>
-            <p>IEEE · ICAICCIT 2023</p>
-            <h3>Analyzing the Health Data: An Application of High Utility Itemset Mining</h3>
-            <span>
-              Published in the 2023 International Conference on Advances in
-              Computation, Communication and Information Technology. Co-authored
-              with Kadium Padmavathi and Sumalatha Saleti.
-            </span>
-            <div class="project-links" aria-label="Health data publication links">
-              <a class="button secondary" href="assets/papers/analyzing-health-data-high-utility-itemset-mining.pdf" target="_blank" rel="noreferrer">Read PDF</a>
-              <a class="button secondary" href="https://doi.org/10.1109/ICAICCIT60255.2023.10466177" target="_blank" rel="noreferrer">DOI</a>
-              <a class="button secondary" href="https://ieeexplore.ieee.org/document/10466177" target="_blank" rel="noreferrer">IEEE</a>
-            </div>
-          </article>
-          <article class="publication-card" data-reveal>
-            <p>IEEE · IC2E3 2024</p>
-            <h3>Evaluation of Asymmetric Link-Based AODV Routing Protocol for Low Power and Lossy Networks in COOJA Simulator</h3>
-            <span>
-              Published in the 2024 International Conference on Computer,
-              Electronics, Electrical Engineering and their Applications. The
-              study evaluates AODV-RPL and RPL behaviour for low-power IoT networks.
-            </span>
-            <div class="project-links" aria-label="AODV-RPL publication links">
-              <a class="button secondary" href="assets/papers/aodv-rpl-cooja-simulator.pdf" target="_blank" rel="noreferrer">Read PDF</a>
-              <a class="button secondary" href="https://doi.org/10.1109/ic2e362166.2024.10826896" target="_blank" rel="noreferrer">DOI</a>
-              <a class="button secondary" href="https://ieeexplore.ieee.org/document/10826896" target="_blank" rel="noreferrer">IEEE</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section process">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Approach</p>
-          <h2>A practical process for moving from messy data to useful systems.</h2>
-        </div>
-        <div class="process-list">
-          <div data-reveal>
-            <span>01</span>
-            <h3>Understand</h3>
-            <p>Map the operational problem, available data, constraints, and the decision that the system needs to improve.</p>
-          </div>
-          <div data-reveal>
-            <span>02</span>
-            <h3>Build</h3>
-            <p>Create validated pipelines, model registries, APIs, and ML workflows that can be tested against real use cases.</p>
-          </div>
-          <div data-reveal>
-            <span>03</span>
-            <h3>Operate</h3>
-            <p>Containerise, monitor for drift, retrain safely, and document — so the system keeps working long after the first demo.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section stack" id="stack">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Stack</p>
-          <h2>Tools I use for production ML, data workflows, and deployable systems.</h2>
-        </div>
-        <div class="stack-marquee" data-reveal aria-label="Technology stack">
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai Saran Tottempudi | ML and MLOps case studies</title>
+  <meta name="description" content="Case studies by Sai Saran Tottempudi: MLOps, data platforms and LLM systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="name" href="#main">Sai Saran Tottempudi</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#contact">Contact</a><a href="https://github.com/saisarantottempudi">GitHub</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>I build the machinery around the model, not just the model.</h1>
+      <p>MSc Artificial Intelligence and Data Analytics with Distinction, Loughborough University London. Based in London, working on ML, MLOps, data and LLM systems.</p>
+      <div class="actions"><a class="btn solid" href="mailto:tottempudisaisaran@gmail.com">Email me</a><a class="btn" href="https://github.com/saisarantottempudi">GitHub</a></div>
+    </section>
+    <section id="work" aria-label="Case studies">
+      <article class="case" id="readmit-ai">
+        <header><p class="kicker">Case 01 · MLOps</p><h2>readmit-ai</h2></header>
+        <div class="case-grid">
           <div>
-            <span>Python</span>
-            <span>SQL</span>
-            <span>FastAPI</span>
-            <span>MLflow</span>
-            <span>Prefect</span>
-            <span>Evidently</span>
-            <span>XGBoost</span>
-            <span>LangChain</span>
-            <span>ChromaDB</span>
-            <span>Ollama</span>
-            <span>MCP</span>
-            <span>PyTorch</span>
-            <span>Hugging Face</span>
-            <span>scikit-learn</span>
-            <span>LightGBM</span>
-            <span>Redis</span>
-            <span>PostgreSQL</span>
-            <span>Docker</span>
-            <span>Kubernetes</span>
-            <span>Helm</span>
-            <span>Terraform</span>
-            <span>Prometheus</span>
-            <span>Grafana</span>
-            <span>GitHub Actions</span>
-            <span>React</span>
-            <span>TypeScript</span>
+            <h3>Problem</h3><p>Hospitals track 30-day readmissions. A model that predicts them goes stale when the patient population shifts, and nobody notices from a notebook.</p>
+            <h3>What I built</h3><p>The system around the model: data validation, training, a model registry, an explainable API, drift monitoring and automatic retraining, all started with one <code>docker compose up</code>.</p>
+            <h3>Decisions that mattered</h3><ul><li>A new model reaches production only if it beats the current one on held-out AUC.</li><li>Drift is measured against a frozen reference set; crossing the threshold triggers retraining.</li><li>Each prediction returns its top SHAP factors, so a score can be explained.</li></ul>
           </div>
-          <div aria-hidden="true">
-            <span>Python</span>
-            <span>SQL</span>
-            <span>FastAPI</span>
-            <span>MLflow</span>
-            <span>Prefect</span>
-            <span>Evidently</span>
-            <span>XGBoost</span>
-            <span>LangChain</span>
-            <span>ChromaDB</span>
-            <span>Ollama</span>
-            <span>MCP</span>
-            <span>PyTorch</span>
-            <span>Hugging Face</span>
-            <span>scikit-learn</span>
-            <span>LightGBM</span>
-            <span>Redis</span>
-            <span>PostgreSQL</span>
-            <span>Docker</span>
-            <span>Kubernetes</span>
-            <span>Helm</span>
-            <span>Terraform</span>
-            <span>Prometheus</span>
-            <span>Grafana</span>
-            <span>GitHub Actions</span>
-            <span>React</span>
-            <span>TypeScript</span>
-          </div>
+          <figure><svg class="flow" viewBox="0 0 320 330" role="img" aria-label="Ingest, train, register, serve, monitor; drift loops back to training"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Ingest + validate</text><text x="14" y="38" class="d">UCI diabetes data, pandera</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">Train</text><text x="14" y="108" class="d">XGBoost, Prefect flow</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">Registry</text><text x="14" y="178" class="d">MLflow champion / challenger</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Serve</text><text x="14" y="248" class="d">FastAPI + SHAP</text><path d="M136 259v20m-4 -5l4 5l4 -5"/><rect x="1" y="281" width="270" height="48" rx="6"/><text x="14" y="301" class="n">Monitor</text><text x="14" y="318" class="d">Evidently, Prometheus, Grafana</text><path class="loop" d="M271 305.0H304V95.0H273m6 -4l-6 4l6 4"/></svg><figcaption>Drift above the threshold sends the pipeline back to training.</figcaption></figure>
         </div>
-      </section>
-
-      <section class="section contact" id="contact">
-        <div class="contact-inner" data-reveal>
-          <p class="eyebrow">Let&apos;s build</p>
-          <h2>Interested in ML engineering, MLOps, data, or AI systems work in the UK?</h2>
-          <div class="contact-actions">
-            <a class="button primary" href="mailto:tottempudisaisaran@gmail.com">tottempudisaisaran@gmail.com</a>
-            <a class="button secondary" href="tel:+447931813086">+44 7931 813086</a>
-            <a class="button secondary" href="https://www.linkedin.com/in/tottempudi-sai-saran">LinkedIn</a>
-            <a class="button secondary" href="https://github.com/saisarantottempudi">GitHub</a>
+        <dl class="numbers"><div><dt>99,340</dt><dd>cleaned encounters</dd></div><div><dt>0.674</dt><dd>test AUC (published baselines 0.65–0.69)</dd></div><div><dt>8</dt><dd>services in one Compose file</dd></div><div><dt>42</dt><dd>tests</dd></div></dl>
+        
+        <div class="actions"><a class="btn solid" href="https://github.com/saisarantottempudi/readmit-ai">Code on GitHub</a></div>
+      </article>
+      <article class="case" id="finsight">
+        <header><p class="kicker">Case 02 · Data + platform</p><h2>FinSight</h2></header>
+        <div class="case-grid">
+          <div>
+            <h3>Problem</h3><p>Portfolio risk and suspicious transactions are usually looked at separately and after the fact.</p>
+            <h3>What I built</h3><p>A service that ingests market prices, calculates VaR, Sharpe ratio and drawdown on demand, and scores every new transaction for anomalies, with its infrastructure written as code.</p>
+            <h3>Decisions that mattered</h3><ul><li>Fraud scoring runs inside the transaction request with an IsolationForest, bootstrapped on synthetic data.</li><li>Metrics, logs and traces are wired in from the start: Prometheus, Loki, OpenTelemetry.</li><li>CI lints, runs static security analysis and tests, then scans the container image.</li></ul>
           </div>
+          <figure><svg class="flow" viewBox="0 0 320 330" role="img" aria-label="Market data to database to API to dashboard and monitoring"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Ingestion</text><text x="14" y="38" class="d">yfinance, async, every 60 s</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">PostgreSQL</text><text x="14" y="108" class="d">SQLAlchemy + Alembic</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">FastAPI</text><text x="14" y="178" class="d">risk metrics + fraud score</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Dashboard</text><text x="14" y="248" class="d">Streamlit</text><path d="M136 259v20m-4 -5l4 5l4 -5"/><rect x="1" y="281" width="270" height="48" rx="6"/><text x="14" y="301" class="n">Observability</text><text x="14" y="318" class="d">Prometheus, Loki, traces</text></svg><figcaption>Terraform and Helm describe the target cluster.</figcaption></figure>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <span>© 2026 Sai Saran Tottempudi</span>
-      <a href="#top">Back to top</a>
-    </footer>
-
-    <script src="script.js"></script>
-  </body>
+        <dl class="numbers"><div><dt>$0/mo</dt><dd>design running cost</dd></div><div><dt>95 / 99%</dt><dd>risk confidence levels</dd></div><div><dt>11</dt><dd>tests in repo</dd></div></dl>
+        <p class="note">Status: deployment-ready, not currently hosted.</p>
+        <div class="actions"><a class="btn solid" href="https://github.com/saisarantottempudi/finsight">Code on GitHub</a></div>
+      </article>
+      <article class="case" id="cashflow">
+        <header><p class="kicker">Case 03 · Product + data modelling</p><h2>Cashflow + Habit Tracker</h2></header>
+        <div class="case-grid">
+          <div>
+            <h3>Problem</h3><p>Card and pay-later spending does not leave the bank at once, so a plain expense log gives the wrong answer to “can I afford this?”.</p>
+            <h3>What I built</h3><p>An installable, offline-first INR/GBP app: accounts, cards, pay-later, a 90-day forecast, goals and habit streaks, with optional sync to the user’s own database.</p>
+            <h3>Decisions that mattered</h3><ul><li>Paying a card bill is a transfer, not a spend, so nothing is counted twice.</li><li>Money is stored as whole minor units in its native currency and converted only for display.</li><li>Data stays on the device unless sync is on; synced tables enforce row-level security.</li></ul>
+          </div>
+          <figure><svg class="flow" viewBox="0 0 320 260" role="img" aria-label="App writes to on-device storage, which optionally syncs to Supabase"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Installable web app</text><text x="14" y="38" class="d">vanilla JavaScript, service worker</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">Ledger + forecast</text><text x="14" y="108" class="d">pure, unit-tested logic</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">IndexedDB</text><text x="14" y="178" class="d">works offline, on the device</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Optional sync</text><text x="14" y="248" class="d">Supabase, row-level security</text></svg><figcaption>The device is the source; the cloud is opt-in.</figcaption></figure>
+        </div>
+        <dl class="numbers"><div><dt>652</dt><dd>tests</dd></div><div><dt>90 days</dt><dd>forecast horizon</dd></div><div><dt>2</dt><dd>currencies</dd></div><div><dt>none</dt><dd>build step</dd></div></dl>
+        <p class="note">Built with Claude Code: I set the requirements; AI agents implemented and reviewed it.</p>
+        <div class="actions"><a class="btn solid" href="https://saisarantottempudi.github.io/MICKEY/">Open the live app</a><a class="btn" href="https://github.com/saisarantottempudi/MICKEY/tree/main/cashflow">Code on GitHub</a></div>
+      </article>
+    </section>
+    <section id="more">
+      <h2>More projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="ml" aria-pressed="false">ML and MLOps</button>
+        <button type="button" data-filter="data" aria-pressed="false">Data</button>
+        <button type="button" data-filter="llm" aria-pressed="false">LLM and NLP</button>
+        <button type="button" data-filter="other" aria-pressed="false">Other</button>
+      </div>
+      <p id="count" class="sr" aria-live="polite"></p>
+      <ul class="projects">
+          <li data-cat="ml"><div><h3>QuantForge</h3><p>Backtesting and paper-trading engine with Python, Go and TypeScript clients.</p></div><p class="stack-line">FastAPI · WebSocket · Prometheus</p><p class="links"><a href="https://github.com/saisarantottempudi/quantforge" aria-label="QuantForge: Code on GitHub">Code</a></p></li>
+          <li data-cat="llm"><div><h3>DocuMind</h3><p>Document question-answering with retrieval.</p></div><p class="stack-line">LangChain · ChromaDB · Kubernetes · Terraform</p><p class="links"><a href="https://github.com/saisarantottempudi/documind" aria-label="DocuMind: Code on GitHub">Code</a></p></li>
+          <li data-cat="llm"><div><h3>MCP server suite</h3><p>Three local servers for Claude: profile search, job-description gap analysis, infrastructure review.</p></div><p class="stack-line">Python · MCP · ChromaDB</p><p class="links"><a href="https://github.com/saisarantottempudi/rag-profile-mcp" aria-label="MCP server suite: Profile on GitHub">Profile</a> <a href="https://github.com/saisarantottempudi/jd-gap-analyzer-mcp" aria-label="MCP server suite: Gap on GitHub">Gap</a> <a href="https://github.com/saisarantottempudi/iac-explainer-mcp" aria-label="MCP server suite: IaC on GitHub">IaC</a></p></li>
+          <li data-cat="llm"><div><h3>llmscope</h3><p>Command-line benchmark for LLM latency, throughput and cost.</p></div><p class="stack-line">Python · Anthropic · OpenAI · Ollama</p><p class="links"><a href="https://github.com/saisarantottempudi/llmscope" aria-label="llmscope: Code on GitHub">Code</a></p></li>
+          <li data-cat="llm"><div><h3>SupportIQ</h3><p>Support-ticket triage that classifies and drafts replies.</p></div><p class="stack-line">FastAPI · Claude · Celery · React</p><p class="links"><a href="https://github.com/saisarantottempudi/supportiq" aria-label="SupportIQ: Code on GitHub">Code</a></p></li>
+          <li data-cat="data"><div><h3>Healthcare claims GLM</h3><p>Frequency–severity insurance pricing model, Gini 0.60.</p></div><p class="stack-line">statsmodels · MLflow · Docker</p><p class="links"><a href="https://github.com/saisarantottempudi/healthcare-claims-glm" aria-label="Healthcare claims GLM: Code on GitHub">Code</a></p></li>
+          <li data-cat="ml"><div><h3>Credit risk profit engine</h3><p>Calibrated default probability, expected loss and approval decisions.</p></div><p class="stack-line">LightGBM · FastAPI</p><p class="links"><a href="https://github.com/saisarantottempudi/credit_risk_profit_engine" aria-label="Credit risk profit engine: Code on GitHub">Code</a></p></li>
+          <li data-cat="ml"><div><h3>F1 analytics AI</h3><p>Lap-time and race simulation platform.</p></div><p class="stack-line">PyTorch LSTM · Monte Carlo · Streamlit</p><p class="links"><a href="https://github.com/saisarantottempudi/f1_analytics" aria-label="F1 analytics AI: Code on GitHub">Code</a></p></li>
+          <li data-cat="ml"><div><h3>F1 strategy engine</h3><p>Pit-stop strategy under uncertainty, from the terminal.</p></div><p class="stack-line">FastF1 · scikit-learn · FastAPI</p><p class="links"><a href="https://github.com/saisarantottempudi/f1_ai_strategy_engine" aria-label="F1 strategy engine: Code on GitHub">Code</a></p></li>
+          <li data-cat="ml"><div><h3>RL recipe optimiser</h3><p>PPO agent allocating ingredient stock (MSc coursework).</p></div><p class="stack-line">Gymnasium · PyTorch · ChromaDB</p><p class="links"><a href="https://github.com/saisarantottempudi/msc-rl-recipe-optimizer" aria-label="RL recipe optimiser: Code on GitHub">Code</a></p></li>
+          <li data-cat="other"><div><h3>Serverless image recognition</h3><p>Event-driven image classification and captioning.</p></div><p class="stack-line">GCP Cloud Functions · TFLite</p><p class="links"><a href="https://github.com/saisarantottempudi/serverless_image_rec" aria-label="Serverless image recognition: Code on GitHub">Code</a></p></li>
+          <li data-cat="llm"><div><h3>Telugu text summarisation</h3><p>Comparison of transformer models for a low-resource language.</p></div><p class="stack-line">mBERT · T5 · XLNet</p><p class="links"><a href="https://github.com/saisarantottempudi/telugu-text-summarization" aria-label="Telugu text summarisation: Code on GitHub">Code</a></p></li>
+          <li data-cat="data"><div><h3>Olist e-commerce analysis</h3><p>Nine tables joined, then review-sentiment models (MSc coursework).</p></div><p class="stack-line">pandas · scikit-learn</p><p class="links"><a href="https://github.com/saisarantottempudi/olist-ecommerce-eda" aria-label="Olist e-commerce analysis: Code on GitHub">Code</a></p></li>
+          <li data-cat="data"><div><h3>Expense tracker 2026</h3><p>Generated finance workbook with 15,300+ formulas.</p></div><p class="stack-line">Python · openpyxl</p><p class="links"><a href="https://github.com/saisarantottempudi/expense-tracker-2026" aria-label="Expense tracker 2026: Code on GitHub">Code</a></p></li>
+      </ul>
+    </section>
+    <section id="research"><h2>Research</h2><article class="paper"><p class="kicker">IEEE · ICAICCIT 2023</p><h3>Analyzing the Health Data: An Application of High Utility Itemset Mining</h3><p class="links"><a href="assets/papers/analyzing-health-data-high-utility-itemset-mining.pdf">PDF</a> <a href="https://doi.org/10.1109/ICAICCIT60255.2023.10466177">DOI</a> <a href="https://ieeexplore.ieee.org/document/10466177">IEEE Xplore</a></p></article><article class="paper"><p class="kicker">IEEE · IC2E3 2024</p><h3>Evaluation of Asymmetric Link-Based AODV Routing Protocol for Low Power and Lossy Networks in COOJA Simulator</h3><p class="links"><a href="assets/papers/aodv-rpl-cooja-simulator.pdf">PDF</a> <a href="https://doi.org/10.1109/ic2e362166.2024.10826896">DOI</a> <a href="https://ieeexplore.ieee.org/document/10826896">IEEE Xplore</a></p></article></section>
+    <section id="stack"><h2>Stack</h2><dl class="stack"><div><dt>Machine learning</dt><dd>Python, PyTorch, scikit-learn, XGBoost, LightGBM, statsmodels, SHAP</dd></div><div><dt>LLM systems</dt><dd>Anthropic and OpenAI APIs, LangChain, ChromaDB, MCP, Hugging Face</dd></div><div><dt>MLOps and platform</dt><dd>MLflow, Prefect, Evidently, Docker, Kubernetes, Helm, Terraform, GitHub Actions, Prometheus, Grafana</dd></div><div><dt>Data and services</dt><dd>SQL, PostgreSQL, pandas, FastAPI, Redis, GCP</dd></div></dl></section>
+    <section id="contact">
+      <h2>Hiring for ML, MLOps or data work?</h2>
+      <div class="actions"><a class="btn solid" href="mailto:tottempudisaisaran@gmail.com">tottempudisaisaran@gmail.com</a><a class="btn" href="tel:+447931813086">+44 7931 813086</a><a class="btn" href="https://www.linkedin.com/in/tottempudi-sai-saran">LinkedIn</a><a class="btn" href="https://github.com/saisarantottempudi">GitHub</a></div>
+    </section>
+  </main>
+  <footer class="wrap">© 2026 Sai Saran Tottempudi</footer>
+  <script src="script.js?v=3"></script>
+</body>
 </html>
