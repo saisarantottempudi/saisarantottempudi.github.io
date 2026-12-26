@@ -1,8 +1,8 @@
-:root{color-scheme:light dark;--bg:#faf8f3;--card:#fff;--ink:#1c1b18;--mute:#5a574f;--line:#ddd8cc;--accent:#1f5c46;--on-accent:#fff;
---serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1c1c19;--ink:#ecebe5;--mute:#aaa89e;--line:#35342e;--accent:#7cc7a6;--on-accent:#0f1a15}}
+:root{color-scheme:light dark;--bg:#f7f8fe;--card:#fff;--ink:#090d16;--mute:#495375;--line:#cbd2ec;--accent:#2e4ad1;--on-accent:#fff;
+--serif:Georgia,serif;--sans:system-ui,sans-serif;--mono:ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#090d16;--card:#111932;--ink:#f4f6ff;--mute:#bdc7ed;--line:#394675;--accent:#acbdff;--on-accent:#090d16}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{min-height:100svh}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word}
 .wrap{max-width:62rem;margin:0 auto;padding-inline:1.25rem}
@@ -11,7 +11,7 @@ a{color:var(--accent);text-underline-offset:.2em}
 h1,h2,h3{font-family:var(--serif);line-height:1.15}
 h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:700;letter-spacing:-.015em;max-width:18ch}
 h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700}
-h3{font-size:1.1rem;font-weight:500}
+h3{font-size:1.1rem;font-weight:600}
 code,.kicker,.numbers dt,.stack-line{font-family:var(--mono)}
 code{font-size:.9em}
 .skip,.sr{position:absolute;left:-999rem}
@@ -29,7 +29,7 @@ section{padding-block:3.5rem;scroll-margin-top:1rem}
 .btn.solid{background:var(--accent);color:var(--on-accent)}
 .btn:hover{text-decoration:underline}
 .case{border-top:1px solid var(--line);padding-block:3.5rem}
-.kicker{color:var(--accent);font-size:.8rem;margin-bottom:.4rem}
+.kicker{color:var(--accent);font-size:.89rem;margin-bottom:.4rem}
 .case-grid{display:grid;gap:2rem;margin-top:1rem}
 @media (min-width:52rem){.case-grid{grid-template-columns:minmax(0,1fr) 20rem;gap:3.5rem}}
 .case h3{margin:1.5rem 0 .35rem}
@@ -44,7 +44,7 @@ figure{align-self:start;background:var(--card);border:1px solid var(--line);bord
 figcaption{color:var(--mute);font-size:.92rem;margin-top:.9rem;text-align:center}
 .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.25rem;margin-top:2rem}
 .numbers div{display:flex;flex-direction:column;border-top:2px solid var(--accent);padding-top:.5rem}
-.numbers dt{font-size:1.5rem;font-weight:500}
+.numbers dt{font-size:1.5rem;font-weight:600}
 .numbers dd{color:var(--mute);font-size:.92rem;line-height:1.35}
 .note{margin-top:1.25rem;color:var(--mute);font-style:italic}
 #more,#research,#stack,#contact{border-top:1px solid var(--line)}
@@ -57,10 +57,27 @@ figcaption{color:var(--mute);font-size:.92rem;margin-top:.9rem;text-align:center
 .projects li[hidden]{display:none}
 @media (min-width:52rem){.projects li{grid-template-columns:minmax(0,1fr) 17rem 8rem}}
 .projects li p{color:var(--mute)}
-.projects .stack-line{font-size:.8rem}
+.projects .stack-line{font-size:.89rem}
 .links a{margin-right:.9rem;display:inline-block;padding-block:.2rem}
 .paper{margin-top:1.75rem}
 .stack{margin-top:1.5rem;display:grid;gap:1rem}
 .stack dt{font-weight:600}
 .stack dd{color:var(--mute)}
 footer{padding-block:2rem;color:var(--mute);border-top:1px solid var(--line)}
+
+body{min-height:100svh;hanging-punctuation:first last}
+code,.numbers,.stack-line,.kicker{font-variant-numeric:slashed-zero}
+.btn,button,.jump a{white-space:nowrap}
+.btn:active,button:active{transform:scale(.98)}
+.jump{margin-top:1.5rem;gap:.4rem 1.5rem}
+.jump a,summary,.links a{padding-block:.65rem;font-weight:600}
+summary{cursor:pointer;color:var(--accent)}
+details{margin-top:1rem}
+#count{margin-top:.8rem;color:var(--mute);font-size:.95rem}
+.filters button{min-height:44px;border-color:var(--mute)}
+.steps{list-style:none;display:grid;gap:1.2rem}
+.steps li{border:1px solid var(--accent);border-radius:6px;padding:.65rem;font-weight:600;position:relative}
+.steps span{display:block;color:var(--mute);font-size:.9rem;font-weight:400}
+.steps li+li:before{position:absolute;content:"↓";top:-1.75rem;color:var(--accent);left:48%}
+#readmit-ai{border-top:3px solid var(--accent)}
+@media(max-width:34rem){nav{gap:.5rem 1rem}.hero,.case,section{padding-block:2rem}.hero p{font-size:1.05rem}figure{padding:.65rem}.jump{display:grid}.case-grid{grid-template-columns:minmax(0,1fr)}}

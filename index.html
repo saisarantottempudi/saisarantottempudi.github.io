@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sai Saran Tottempudi | ML and MLOps case studies</title>
-  <meta name="description" content="Case studies by Sai Saran Tottempudi: MLOps, data platforms and LLM systems.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <meta name="description" content="Explore model monitoring, offline ledger design and trading simulations by Sai Saran Tottempudi.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://saisarantottempudi.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sai Saran Tottempudi | ML and data systems">
+  <meta property="og:description" content="Three engineering case studies covering model monitoring, offline ledgers and trading simulations.">
+  <meta property="og:url" content="https://saisarantottempudi.github.io/">
+  <meta property="og:image" content="https://saisarantottempudi.github.io/assets/portfolio.png">
+  <meta property="og:image:alt" content="Sai Saran Tottempudi — readmit-ai, MICKEY and QuantForge">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -18,8 +25,9 @@
   </header>
   <main id="main" class="wrap">
     <section class="hero">
-      <h1>I build the machinery around the model, not just the model.</h1>
-      <p>MSc Artificial Intelligence and Data Analytics with Distinction, Loughborough University London. Based in London, working on ML, MLOps, data and LLM systems.</p>
+      <h1>I build ML pipelines and data systems.</h1>
+      <p>Based in London. MSc in Artificial Intelligence and Data Analytics with Distinction from Loughborough University London.</p>
+      <nav class="jump" aria-label="Featured work"><a href="#readmit-ai">01 · readmit-ai</a><a href="#cashflow">02 · MICKEY</a><a href="#quantforge">03 · QuantForge</a></nav>
       <div class="actions"><a class="btn solid" href="mailto:tottempudisaisaran@gmail.com">Email me</a><a class="btn" href="https://github.com/saisarantottempudi">GitHub</a></div>
     </section>
     <section id="work" aria-label="Case studies">
@@ -27,43 +35,44 @@
         <header><p class="kicker">Case 01 · MLOps</p><h2>readmit-ai</h2></header>
         <div class="case-grid">
           <div>
-            <h3>Problem</h3><p>Hospitals track 30-day readmissions. A model that predicts them goes stale when the patient population shifts, and nobody notices from a notebook.</p>
-            <h3>What I built</h3><p>The system around the model: data validation, training, a model registry, an explainable API, drift monitoring and automatic retraining, all started with one <code>docker compose up</code>.</p>
-            <h3>Decisions that mattered</h3><ul><li>A new model reaches production only if it beats the current one on held-out AUC.</li><li>Drift is measured against a frozen reference set; crossing the threshold triggers retraining.</li><li>Each prediction returns its top SHAP factors, so a score can be explained.</li></ul>
+            <h3>Problem</h3><p>How can a team tell when the patients a model sees differ from the patients it trained on?</p>
+            <h3>What I built</h3><p>A pipeline that validates hospital encounters, trains an XGBoost model and serves 30-day readmission estimates through FastAPI. A monitoring job can trigger retraining when input distributions change.</p>
+            <h3>Decisions that mattered</h3><ul><li>MLflow keeps the current model when a challenger ties its held-out AUC.</li><li>Drift is measured against a frozen reference set; crossing the threshold triggers retraining.</li><li>Each prediction returns its top SHAP factors, so a score can be explained.</li></ul>
           </div>
           <figure><svg class="flow" viewBox="0 0 320 330" role="img" aria-label="Ingest, train, register, serve, monitor; drift loops back to training"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Ingest + validate</text><text x="14" y="38" class="d">UCI diabetes data, pandera</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">Train</text><text x="14" y="108" class="d">XGBoost, Prefect flow</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">Registry</text><text x="14" y="178" class="d">MLflow champion / challenger</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Serve</text><text x="14" y="248" class="d">FastAPI + SHAP</text><path d="M136 259v20m-4 -5l4 5l4 -5"/><rect x="1" y="281" width="270" height="48" rx="6"/><text x="14" y="301" class="n">Monitor</text><text x="14" y="318" class="d">Evidently, Prometheus, Grafana</text><path class="loop" d="M271 305.0H304V95.0H273m6 -4l-6 4l6 4"/></svg><figcaption>Drift above the threshold sends the pipeline back to training.</figcaption></figure>
         </div>
-        <dl class="numbers"><div><dt>99,340</dt><dd>cleaned encounters</dd></div><div><dt>0.674</dt><dd>test AUC (published baselines 0.65–0.69)</dd></div><div><dt>8</dt><dd>services in one Compose file</dd></div><div><dt>42</dt><dd>tests</dd></div></dl>
+        <dl class="numbers"><div><dt>99,340</dt><dd>cleaned encounters</dd></div><div><dt>0.674</dt><dd>reported test AUC</dd></div><div><dt>8</dt><dd>services in one Compose file</dd></div><div><dt>42</dt><dd>tests</dd></div></dl>
         
-        <div class="actions"><a class="btn solid" href="https://github.com/saisarantottempudi/readmit-ai">Code on GitHub</a></div>
-      </article>
-      <article class="case" id="finsight">
-        <header><p class="kicker">Case 02 · Data + platform</p><h2>FinSight</h2></header>
-        <div class="case-grid">
-          <div>
-            <h3>Problem</h3><p>Portfolio risk and suspicious transactions are usually looked at separately and after the fact.</p>
-            <h3>What I built</h3><p>A service that ingests market prices, calculates VaR, Sharpe ratio and drawdown on demand, and scores every new transaction for anomalies, with its infrastructure written as code.</p>
-            <h3>Decisions that mattered</h3><ul><li>Fraud scoring runs inside the transaction request with an IsolationForest, bootstrapped on synthetic data.</li><li>Metrics, logs and traces are wired in from the start: Prometheus, Loki, OpenTelemetry.</li><li>CI lints, runs static security analysis and tests, then scans the container image.</li></ul>
-          </div>
-          <figure><svg class="flow" viewBox="0 0 320 330" role="img" aria-label="Market data to database to API to dashboard and monitoring"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Ingestion</text><text x="14" y="38" class="d">yfinance, async, every 60 s</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">PostgreSQL</text><text x="14" y="108" class="d">SQLAlchemy + Alembic</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">FastAPI</text><text x="14" y="178" class="d">risk metrics + fraud score</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Dashboard</text><text x="14" y="248" class="d">Streamlit</text><path d="M136 259v20m-4 -5l4 5l4 -5"/><rect x="1" y="281" width="270" height="48" rx="6"/><text x="14" y="301" class="n">Observability</text><text x="14" y="318" class="d">Prometheus, Loki, traces</text></svg><figcaption>Terraform and Helm describe the target cluster.</figcaption></figure>
-        </div>
-        <dl class="numbers"><div><dt>$0/mo</dt><dd>design running cost</dd></div><div><dt>95 / 99%</dt><dd>risk confidence levels</dd></div><div><dt>11</dt><dd>tests in repo</dd></div></dl>
-        <p class="note">Status: deployment-ready, not currently hosted.</p>
-        <div class="actions"><a class="btn solid" href="https://github.com/saisarantottempudi/finsight">Code on GitHub</a></div>
+        <p class="note">The test split separates encounters. A patient can appear in both sets, so the score does not establish performance on unseen patients.</p>
+        <div class="actions"><a class="btn solid" href="https://github.com/saisarantottempudi/readmit-ai" aria-label="Code on GitHub for readmit-ai">Code on GitHub</a></div>
       </article>
       <article class="case" id="cashflow">
-        <header><p class="kicker">Case 03 · Product + data modelling</p><h2>Cashflow + Habit Tracker</h2></header>
+        <header><p class="kicker">Case 02 · Product + data modelling</p><h2>MICKEY · Cashflow</h2></header>
         <div class="case-grid">
           <div>
-            <h3>Problem</h3><p>Card and pay-later spending does not leave the bank at once, so a plain expense log gives the wrong answer to “can I afford this?”.</p>
+            <h3>Problem</h3><p>A bank balance can look healthy while card bills and instalments are still due. How much will be left after they clear?</p>
             <h3>What I built</h3><p>An installable, offline-first INR/GBP app: accounts, cards, pay-later, a 90-day forecast, goals and habit streaks, with optional sync to the user’s own database.</p>
-            <h3>Decisions that mattered</h3><ul><li>Paying a card bill is a transfer, not a spend, so nothing is counted twice.</li><li>Money is stored as whole minor units in its native currency and converted only for display.</li><li>Data stays on the device unless sync is on; synced tables enforce row-level security.</li></ul>
+            <h3>Decisions that mattered</h3><ul><li>The ledger counts a purchase once and records the card repayment as a transfer.</li><li>Money is stored as whole minor units in its native currency and converted only for display.</li><li>IndexedDB keeps the ledger available offline. The optional sync schema defines row-level access policies.</li></ul>
           </div>
-          <figure><svg class="flow" viewBox="0 0 320 260" role="img" aria-label="App writes to on-device storage, which optionally syncs to Supabase"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Installable web app</text><text x="14" y="38" class="d">vanilla JavaScript, service worker</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">Ledger + forecast</text><text x="14" y="108" class="d">pure, unit-tested logic</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">IndexedDB</text><text x="14" y="178" class="d">works offline, on the device</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Optional sync</text><text x="14" y="248" class="d">Supabase, row-level security</text></svg><figcaption>The device is the source; the cloud is opt-in.</figcaption></figure>
+          <figure><svg class="flow" viewBox="0 0 320 260" role="img" aria-label="App writes to on-device storage, which optionally syncs to Supabase"><rect x="1" y="1" width="270" height="48" rx="6"/><text x="14" y="21" class="n">Installable web app</text><text x="14" y="38" class="d">vanilla JavaScript, service worker</text><path d="M136 49v20m-4 -5l4 5l4 -5"/><rect x="1" y="71" width="270" height="48" rx="6"/><text x="14" y="91" class="n">Ledger + forecast</text><text x="14" y="108" class="d">pure, unit-tested logic</text><path d="M136 119v20m-4 -5l4 5l4 -5"/><rect x="1" y="141" width="270" height="48" rx="6"/><text x="14" y="161" class="n">IndexedDB</text><text x="14" y="178" class="d">works offline, on the device</text><path d="M136 189v20m-4 -5l4 5l4 -5"/><rect x="1" y="211" width="270" height="48" rx="6"/><text x="14" y="231" class="n">Optional sync</text><text x="14" y="248" class="d">Supabase, row-level security</text></svg><figcaption>The ledger works offline. Sync is optional.</figcaption></figure>
         </div>
-        <dl class="numbers"><div><dt>652</dt><dd>tests</dd></div><div><dt>90 days</dt><dd>forecast horizon</dd></div><div><dt>2</dt><dd>currencies</dd></div><div><dt>none</dt><dd>build step</dd></div></dl>
-        <p class="note">Built with Claude Code: I set the requirements; AI agents implemented and reviewed it.</p>
-        <div class="actions"><a class="btn solid" href="https://saisarantottempudi.github.io/MICKEY/">Open the live app</a><a class="btn" href="https://github.com/saisarantottempudi/MICKEY/tree/main/cashflow">Code on GitHub</a></div>
+        <dl class="numbers"><div><dt>999</dt><dd>tests</dd></div><div><dt>90 days</dt><dd>forecast horizon</dd></div><div><dt>2</dt><dd>currencies</dd></div><div><dt>none</dt><dd>build step</dd></div></dl>
+        <p class="note">I set the requirements. AI agents implemented and reviewed the code using Claude Code.</p>
+        <div class="actions"><a class="btn solid" href="https://saisarantottempudi.github.io/MICKEY/">Open the live app</a><a class="btn" href="https://github.com/saisarantottempudi/MICKEY/tree/main/cashflow" aria-label="Code on GitHub for MICKEY">Code on GitHub</a></div>
+      </article>
+      <article class="case" id="quantforge">
+        <header><p class="kicker">Case 03 · Event processing</p><h2>QuantForge</h2></header>
+        <div class="case-grid">
+          <div>
+            <h3>Problem</h3><p>Two trading strategies can look equally profitable until fees and execution prices enter the calculation. How can you compare them under the same assumptions?</p>
+            <h3>What I built</h3><p>A paper-trading engine that replays market data, simulates order fills and tracks cash and holdings. Example clients connect over WebSocket from Python, Go and TypeScript.</p>
+            <h3>Decisions that mattered</h3>
+            <ul><li>The engine sorts price bars across symbols by timestamp before replay. This keeps ordering simple but holds the full replay in memory.</li><li>The simulated broker applies fees and slippage separately so each assumption can be tested.</li><li>A synthetic data source lets tests replay trades without a market data connection.</li></ul>
+          </div>
+          <figure><ol class="steps"><li>Market data<span>Historical or synthetic price bars</span></li><li>Session replay<span>Merge symbols in time order</span></li><li>Simulated broker<span>Match orders and apply costs</span></li><li>Portfolio tracker<span>Update cash, positions and equity</span></li></ol><figcaption>One session tracks each fill through to the equity curve.</figcaption></figure>
+        </div>
+        <dl class="numbers"><div><dt>41</dt><dd>tests</dd></div><div><dt>3</dt><dd>client languages</dd></div></dl>
+        <div class="actions"><a class="btn solid" href="https://github.com/saisarantottempudi/quantforge" aria-label="Code on GitHub for quantforge">Code on GitHub</a></div>
       </article>
     </section>
     <section id="more">
@@ -75,32 +84,50 @@
         <button type="button" data-filter="llm" aria-pressed="false">LLM and NLP</button>
         <button type="button" data-filter="other" aria-pressed="false">Other</button>
       </div>
-      <p id="count" class="sr" aria-live="polite"></p>
+      <p id="count" aria-live="polite"></p>
       <ul class="projects">
-          <li data-cat="ml"><div><h3>QuantForge</h3><p>Backtesting and paper-trading engine with Python, Go and TypeScript clients.</p></div><p class="stack-line">FastAPI · WebSocket · Prometheus</p><p class="links"><a href="https://github.com/saisarantottempudi/quantforge" aria-label="QuantForge: Code on GitHub">Code</a></p></li>
-          <li data-cat="llm"><div><h3>DocuMind</h3><p>Document question-answering with retrieval.</p></div><p class="stack-line">LangChain · ChromaDB · Kubernetes · Terraform</p><p class="links"><a href="https://github.com/saisarantottempudi/documind" aria-label="DocuMind: Code on GitHub">Code</a></p></li>
-          <li data-cat="llm"><div><h3>MCP server suite</h3><p>Three local servers for Claude: profile search, job-description gap analysis, infrastructure review.</p></div><p class="stack-line">Python · MCP · ChromaDB</p><p class="links"><a href="https://github.com/saisarantottempudi/rag-profile-mcp" aria-label="MCP server suite: Profile on GitHub">Profile</a> <a href="https://github.com/saisarantottempudi/jd-gap-analyzer-mcp" aria-label="MCP server suite: Gap on GitHub">Gap</a> <a href="https://github.com/saisarantottempudi/iac-explainer-mcp" aria-label="MCP server suite: IaC on GitHub">IaC</a></p></li>
-          <li data-cat="llm"><div><h3>llmscope</h3><p>Command-line benchmark for LLM latency, throughput and cost.</p></div><p class="stack-line">Python · Anthropic · OpenAI · Ollama</p><p class="links"><a href="https://github.com/saisarantottempudi/llmscope" aria-label="llmscope: Code on GitHub">Code</a></p></li>
-          <li data-cat="llm"><div><h3>SupportIQ</h3><p>Support-ticket triage that classifies and drafts replies.</p></div><p class="stack-line">FastAPI · Claude · Celery · React</p><p class="links"><a href="https://github.com/saisarantottempudi/supportiq" aria-label="SupportIQ: Code on GitHub">Code</a></p></li>
-          <li data-cat="data"><div><h3>Healthcare claims GLM</h3><p>Frequency–severity insurance pricing model, Gini 0.60.</p></div><p class="stack-line">statsmodels · MLflow · Docker</p><p class="links"><a href="https://github.com/saisarantottempudi/healthcare-claims-glm" aria-label="Healthcare claims GLM: Code on GitHub">Code</a></p></li>
-          <li data-cat="ml"><div><h3>Credit risk profit engine</h3><p>Calibrated default probability, expected loss and approval decisions.</p></div><p class="stack-line">LightGBM · FastAPI</p><p class="links"><a href="https://github.com/saisarantottempudi/credit_risk_profit_engine" aria-label="Credit risk profit engine: Code on GitHub">Code</a></p></li>
-          <li data-cat="ml"><div><h3>F1 analytics AI</h3><p>Lap-time and race simulation platform.</p></div><p class="stack-line">PyTorch LSTM · Monte Carlo · Streamlit</p><p class="links"><a href="https://github.com/saisarantottempudi/f1_analytics" aria-label="F1 analytics AI: Code on GitHub">Code</a></p></li>
-          <li data-cat="ml"><div><h3>F1 strategy engine</h3><p>Pit-stop strategy under uncertainty, from the terminal.</p></div><p class="stack-line">FastF1 · scikit-learn · FastAPI</p><p class="links"><a href="https://github.com/saisarantottempudi/f1_ai_strategy_engine" aria-label="F1 strategy engine: Code on GitHub">Code</a></p></li>
-          <li data-cat="ml"><div><h3>RL recipe optimiser</h3><p>PPO agent allocating ingredient stock (MSc coursework).</p></div><p class="stack-line">Gymnasium · PyTorch · ChromaDB</p><p class="links"><a href="https://github.com/saisarantottempudi/msc-rl-recipe-optimizer" aria-label="RL recipe optimiser: Code on GitHub">Code</a></p></li>
-          <li data-cat="other"><div><h3>Serverless image recognition</h3><p>Event-driven image classification and captioning.</p></div><p class="stack-line">GCP Cloud Functions · TFLite</p><p class="links"><a href="https://github.com/saisarantottempudi/serverless_image_rec" aria-label="Serverless image recognition: Code on GitHub">Code</a></p></li>
-          <li data-cat="llm"><div><h3>Telugu text summarisation</h3><p>Comparison of transformer models for a low-resource language.</p></div><p class="stack-line">mBERT · T5 · XLNet</p><p class="links"><a href="https://github.com/saisarantottempudi/telugu-text-summarization" aria-label="Telugu text summarisation: Code on GitHub">Code</a></p></li>
-          <li data-cat="data"><div><h3>Olist e-commerce analysis</h3><p>Nine tables joined, then review-sentiment models (MSc coursework).</p></div><p class="stack-line">pandas · scikit-learn</p><p class="links"><a href="https://github.com/saisarantottempudi/olist-ecommerce-eda" aria-label="Olist e-commerce analysis: Code on GitHub">Code</a></p></li>
-          <li data-cat="data"><div><h3>Expense tracker 2026</h3><p>Generated finance workbook with 15,300+ formulas.</p></div><p class="stack-line">Python · openpyxl</p><p class="links"><a href="https://github.com/saisarantottempudi/expense-tracker-2026" aria-label="Expense tracker 2026: Code on GitHub">Code</a></p></li>
+          <li id="healthcare-claims-glm" data-cat="ml"><div><h3>Healthcare claims GLM</h3><p>Estimates expected cost from claim frequency and severity on synthetic insurance data.</p></div><p class="stack-line">statsmodels · FastAPI</p><div class="links"><a aria-label="Healthcare claims GLM on GitHub" href="https://github.com/saisarantottempudi/healthcare-claims-glm">GitHub ↗</a></div></li>
+          <li id="finsight" data-cat="data"><div><h3>FinSight</h3><p>Calculates portfolio risk and scores unusual transactions using a model trained on synthetic data.</p></div><p class="stack-line">FastAPI · Prometheus</p><div class="links"><a aria-label="FinSight on GitHub" href="https://github.com/saisarantottempudi/finsight">GitHub ↗</a></div></li>
+          <li id="supportiq" data-cat="llm"><div><h3>SupportIQ</h3><p>Connects ticket classification and draft replies to an authenticated workflow with API tests.</p></div><p class="stack-line">Claude · Celery · React</p><div class="links"><a aria-label="SupportIQ on GitHub" href="https://github.com/saisarantottempudi/supportiq">GitHub ↗</a></div></li>
+          <li id="documind" data-cat="llm"><div><h3>DocuMind</h3><p>Retrieves document excerpts and returns sources alongside the answer.</p></div><p class="stack-line">ChromaDB · Redis</p><div class="links"><a aria-label="DocuMind on GitHub" href="https://github.com/saisarantottempudi/documind">GitHub ↗</a></div></li>
+          <li id="customer-churn-prediction" data-cat="ml"><div><h3>Customer churn prediction</h3><p>Combines churn modelling with retention suggestions and tests for preprocessing and prediction.</p></div><p class="stack-line">scikit-learn · SHAP</p><div class="links"><a aria-label="Customer churn prediction on GitHub" href="https://github.com/saisarantottempudi/customer-churn-prediction">GitHub ↗</a></div></li>
+          <li id="f1_analytics" data-cat="ml"><div><h3>F1 race simulation</h3><p>Models lap times and simulates race outcomes with a dashboard and an API smoke script.</p></div><p class="stack-line">PyTorch · Monte Carlo</p><div class="links"><a aria-label="F1 race simulation on GitHub" href="https://github.com/saisarantottempudi/f1_analytics">GitHub ↗</a></div></li>
+          <li id="credit_risk_profit_engine" data-cat="data"><div><h3>Credit risk profit engine</h3><p>Turns calibrated default probabilities into expected losses and lending decisions.</p></div><p class="stack-line">LightGBM · FastAPI</p><div class="links"><a aria-label="Credit risk profit engine on GitHub" href="https://github.com/saisarantottempudi/credit_risk_profit_engine">GitHub ↗</a></div></li>
       </ul>
+      <details id="archive"><summary>Explore 17 more projects</summary>
+        <ul class="projects">
+          <li id="llmscope" data-cat="llm"><div><h3>LLMscope</h3><p>Compares first-token latency, throughput and cost across providers and exports results.</p></div><p class="stack-line">Python · Ollama</p><div class="links"><a aria-label="LLMscope on GitHub" href="https://github.com/saisarantottempudi/llmscope">GitHub ↗</a></div></li>
+          <li id="f1_ai_strategy_engine" data-cat="data"><div><h3>F1 pit strategy</h3><p>Ranks pit laps and tyre choices by simulated finishing position and time.</p></div><p class="stack-line">FastF1 · Python</p><div class="links"><a aria-label="F1 pit strategy on GitHub" href="https://github.com/saisarantottempudi/f1_ai_strategy_engine">GitHub ↗</a></div></li>
+          <li id="telugu-text-summarization" data-cat="llm"><div><h3>Telugu summarisation</h3><p>Compares Telugu summaries with BLEU and ROUGE across three notebooks containing outputs.</p></div><p class="stack-line">T5 · mBERT · XLNet</p><div class="links"><a aria-label="Telugu summarisation on GitHub" href="https://github.com/saisarantottempudi/telugu-text-summarization">GitHub ↗</a></div></li>
+          <li id="olist-ecommerce-eda" data-cat="data"><div><h3>Olist e-commerce analysis</h3><p>Joins e-commerce records and models review sentiment in an MSc notebook.</p></div><p class="stack-line">pandas · scikit-learn</p><div class="links"><a aria-label="Olist e-commerce analysis on GitHub" href="https://github.com/saisarantottempudi/olist-ecommerce-eda">GitHub ↗</a></div></li>
+          <li id="msc-rl-recipe-optimizer" data-cat="ml"><div><h3>RL recipe optimiser</h3><p>Explores ingredient allocation across seven MSc notebooks, from a stock baseline to PPO.</p></div><p class="stack-line">PPO · PyTorch</p><div class="links"><a aria-label="RL recipe optimiser on GitHub" href="https://github.com/saisarantottempudi/msc-rl-recipe-optimizer">GitHub ↗</a></div></li>
+          <li id="serverless_image_rec" data-cat="ml"><div><h3>Serverless image recognition</h3><p>Classifies uploaded images and generates captions from the predicted label.</p></div><p class="stack-line">GCP · TFLite</p><div class="links"><a aria-label="Serverless image recognition on GitHub" href="https://github.com/saisarantottempudi/serverless_image_rec">GitHub ↗</a></div></li>
+          <li id="rag-profile-mcp" data-cat="llm"><div><h3>Profile search MCP</h3><p>Indexes Markdown chunks for semantic search and job matching.</p></div><p class="stack-line">MCP · ChromaDB</p><div class="links"><a aria-label="Profile search MCP on GitHub" href="https://github.com/saisarantottempudi/rag-profile-mcp">GitHub ↗</a></div></li>
+          <li id="iac-explainer-mcp" data-cat="data"><div><h3>Infrastructure review MCP</h3><p>Reads infrastructure files, extracts resources and compares configurations.</p></div><p class="stack-line">MCP · Python</p><div class="links"><a aria-label="Infrastructure review MCP on GitHub" href="https://github.com/saisarantottempudi/iac-explainer-mcp">GitHub ↗</a></div></li>
+          <li id="jd-gap-analyzer-mcp" data-cat="llm"><div><h3>Job description MCP</h3><p>Compares skill terms in job descriptions with a local skills index.</p></div><p class="stack-line">MCP · Python</p><div class="links"><a aria-label="Job description MCP on GitHub" href="https://github.com/saisarantottempudi/jd-gap-analyzer-mcp">GitHub ↗</a></div></li>
+          <li id="cli-mcp-server" data-cat="llm"><div><h3>Document CLI</h3><p>Implements a terminal client with document tools, prompts and resource completion.</p></div><p class="stack-line">MCP · Python</p><div class="links"><a aria-label="Document CLI on GitHub" href="https://github.com/saisarantottempudi/cli-mcp-server">GitHub ↗</a></div></li>
+          <li id="dwarf-jawa-compiler" data-cat="other"><div><h3>Dwarf Jawa parser</h3><p>Builds FIRST and FOLLOW sets and a parsing table for a custom grammar.</p></div><p class="stack-line">Python</p><div class="links"><a aria-label="Dwarf Jawa parser on GitHub" href="https://github.com/saisarantottempudi/Dwarf-Jawa-Compiler">GitHub ↗</a></div></li>
+          <li id="expense-tracker-2026" data-cat="data"><div><h3>Expense tracker workbook</h3><p>Tracks expenses with formulas in an Excel workbook.</p></div><p class="stack-line">Excel</p><div class="links"><a aria-label="Expense tracker workbook on GitHub" href="https://github.com/saisarantottempudi/expense-tracker-2026">GitHub ↗</a></div></li>
+          <li id="titanic-survival-prediction" data-cat="ml"><div><h3>Titanic survival study</h3><p>Includes model search and misclassification plots in a familiar benchmark notebook.</p></div><p class="stack-line">Python</p><div class="links"><a aria-label="Titanic survival study on GitHub" href="https://github.com/saisarantottempudi/titanic-survival-prediction">GitHub ↗</a></div></li>
+          <li id="customer_purchase_behaviour" data-cat="data"><div><h3>Customer purchase behaviour</h3><p>Shows exploratory plots and data cleaning in a notebook.</p></div><p class="stack-line">pandas</p><div class="links"><a aria-label="Customer purchase behaviour on GitHub" href="https://github.com/saisarantottempudi/customer_purchase_behaviour">GitHub ↗</a></div></li>
+          <li id="car-rental-system" data-cat="other"><div><h3>Car rental system</h3><p>Models rental inventory, VIP pricing and returns in separate classes.</p></div><p class="stack-line">Python</p><div class="links"><a aria-label="Car rental system on GitHub" href="https://github.com/saisarantottempudi/car-rental-system">GitHub ↗</a></div></li>
+          <li id="compiler-design-weekly-assessment" data-cat="other"><div><h3>Compiler exercises</h3><p>Weekly exercises in compiler design.</p></div><p class="stack-line">C · Python</p><div class="links"><a aria-label="Compiler exercises on GitHub" href="https://github.com/saisarantottempudi/Compiler-Design-Weekly-Assessment">GitHub ↗</a></div></li>
+          <li id="calculator-using-python" data-cat="other"><div><h3>Calculator exercises</h3><p>Implements basic and scientific calculators with GUI variants.</p></div><p class="stack-line">Python</p><div class="links"><a aria-label="Calculator exercises on GitHub" href="https://github.com/saisarantottempudi/Calculator-Using-Python">GitHub ↗</a></div></li>
+        </ul>
+      </details>
     </section>
     <section id="research"><h2>Research</h2><article class="paper"><p class="kicker">IEEE · ICAICCIT 2023</p><h3>Analyzing the Health Data: An Application of High Utility Itemset Mining</h3><p class="links"><a href="assets/papers/analyzing-health-data-high-utility-itemset-mining.pdf">PDF</a> <a href="https://doi.org/10.1109/ICAICCIT60255.2023.10466177">DOI</a> <a href="https://ieeexplore.ieee.org/document/10466177">IEEE Xplore</a></p></article><article class="paper"><p class="kicker">IEEE · IC2E3 2024</p><h3>Evaluation of Asymmetric Link-Based AODV Routing Protocol for Low Power and Lossy Networks in COOJA Simulator</h3><p class="links"><a href="assets/papers/aodv-rpl-cooja-simulator.pdf">PDF</a> <a href="https://doi.org/10.1109/ic2e362166.2024.10826896">DOI</a> <a href="https://ieeexplore.ieee.org/document/10826896">IEEE Xplore</a></p></article></section>
     <section id="stack"><h2>Stack</h2><dl class="stack"><div><dt>Machine learning</dt><dd>Python, PyTorch, scikit-learn, XGBoost, LightGBM, statsmodels, SHAP</dd></div><div><dt>LLM systems</dt><dd>Anthropic and OpenAI APIs, LangChain, ChromaDB, MCP, Hugging Face</dd></div><div><dt>MLOps and platform</dt><dd>MLflow, Prefect, Evidently, Docker, Kubernetes, Helm, Terraform, GitHub Actions, Prometheus, Grafana</dd></div><div><dt>Data and services</dt><dd>SQL, PostgreSQL, pandas, FastAPI, Redis, GCP</dd></div></dl></section>
     <section id="contact">
       <h2>Hiring for ML, MLOps or data work?</h2>
-      <div class="actions"><a class="btn solid" href="mailto:tottempudisaisaran@gmail.com">tottempudisaisaran@gmail.com</a><a class="btn" href="tel:+447931813086">+44 7931 813086</a><a class="btn" href="https://www.linkedin.com/in/tottempudi-sai-saran">LinkedIn</a><a class="btn" href="https://github.com/saisarantottempudi">GitHub</a></div>
+      <div class="actions"><a class="btn solid" href="mailto:tottempudisaisaran@gmail.com">Email me</a><a class="btn" href="tel:+447931813086">Call me</a><a class="btn" href="https://www.linkedin.com/in/tottempudi-sai-saran">LinkedIn</a><a class="btn" href="https://github.com/saisarantottempudi">GitHub</a></div>
     </section>
   </main>
-  <footer class="wrap">© 2026 Sai Saran Tottempudi</footer>
-  <script src="script.js?v=3"></script>
+  <footer class="wrap">© 2026 Sai Saran Tottempudi
+    <details><summary>Privacy, cookies and terms</summary>
+      <p>This portfolio uses no analytics, cookies, forms or browser storage. GitHub Pages hosts the site and processes requests under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. External sites and linked apps have their own policies.</p>
+      <p>Project examples are for demonstration. Repository licences apply to code. No purchases or refunds are offered here.</p>
+    </details></footer>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
